@@ -10,6 +10,7 @@
     { id: 'calculate', name: 'Calculate', fam: 'math', line: 'Choices, wired together, turn out to be arithmetic.' },
     { id: 'remember', name: 'Remember', fam: 'memory', line: 'Bend a wire back on itself and a circuit gets a past.' },
     { id: 'command', name: 'Command', fam: 'control', line: 'Let numbers in memory steer the machine. That is a computer.' },
+    { id: 'program', name: 'Program', fam: 'mine', line: 'Turn jumps into ideas, and ideas into software.' },
   ];
 
   const LEVELS = [
@@ -248,7 +249,30 @@
       after: `<p><b>That is a computer.</b> Not a drawing of one. It is running your NOT, your XOR, your adder, your flip-flop.</p><p>Go and switch it on.</p>` },
 
     { id: 'machine', act: 3, title: 'Switch it on', kind: 'machine', ask: 'It is yours. What will you make it do?' },
-    { id: 'workshop', act: 3, title: 'The workshop', kind: 'workshop', ask: 'What do you want to build that nobody asked you to?' },
+    // ------------------------------------------------------------ PROGRAM
+    { id: 'choose', act: 4, title: 'Teaching it to choose', kind: 'widget', widget: 'choose',
+      ask: 'How does "if" fit into a machine that only counts forward?',
+      story: `<p>Left alone, your computer does one thing after another, like a train on a straight track. But programs people love are full of choices: <em>if</em> you hit the wall, turn. <em>While</em> there are enemies, keep moving.</p>
+        <p>You already built all it takes. <code>CMP</code> compares two numbers and sets the flags. A <b>conditional jump</b> looks at a flag and either jumps or does not. That is your jump decider from "The power to choose".</p>
+        <p>Every <code>if</code>, <code>else</code>, <code>while</code> and <code>for</code> in every program ever written becomes some pattern of those two steps.</p>
+        <table class="mini"><tr><th>after CMP x</th><th>jumps when</th></tr><tr><td><code>JZ</code></td><td>A equals x</td></tr><tr><td><code>JNZ</code></td><td>A is different from x</td></tr><tr><td><code>JC</code></td><td>A is x or more</td></tr><tr><td><code>JNC</code></td><td>A is less than x</td></tr></table>`,
+      goal: 'Travel every arrow in the six flowcharts, changing the input to find other roads. Then write three programs yourself.',
+      guess: { q: 'What is the difference between an "if" and a loop, to the CPU?', opts: ['A loop needs a special instruction', 'A loop has a jump that goes backwards', 'A loop runs on a different part of the chip'], right: 1, why: 'Forward jumps skip things. Backward jumps repeat things. There is nothing else to it.' },
+      after: `<p>Choices are jumps forward. Loops are jumps back. With just these two you can write any program there is.</p><p>You also met the hardest part of programming: holding a small world in your head and asking "what happens <em>next</em>?" You did it by following one line at a time. So do professionals.</p>`,
+      deep: `<p>Early programmers wrote jumps by hand everywhere, and large programs turned into a tangle. In 1968 Edsger Dijkstra published a famous letter arguing against the free use of "go to", and languages moved towards if, while and functions. The jumps never went away. They are only made for you now.</p><p>Fast processors even <b>guess</b> which way a jump will go and start working ahead. When they guess wrong, they throw that work away.</p>` },
+
+    { id: 'functions', act: 4, title: 'Name it and forget it', kind: 'widget', widget: 'functions',
+      ask: 'If a program jumps away, how does it find its way home?',
+      story: `<p>Remember the most important trick of this journey? <em>Build it, name it, forget the insides.</em> You did it with gates. A <b>function</b> is the same trick for programs.</p>
+        <p>You write "double" once and use it from anywhere. Jumping there is easy. The puzzle is coming <b>back</b>, because each time you were called from a different place.</p>
+        <p>The answer is what you would do yourself before walking into a maze: leave a note saying where you came from. An address is just a number, so it fits in memory like any other. And <code>JMP [ret]</code> jumps to <em>whatever address is written there</em>.</p>
+        <p>Then we will break it, and find out why every computer has a <b>stack</b>.</p>`,
+      goal: 'Follow the three programs to the end of every arrow, then write two functions of your own.',
+      guess: { q: 'Function 1 calls function 2, and both use the same place for their note. What happens?', opts: ['Nothing, it works', 'The first note is overwritten, so function 1 cannot get home', 'The CPU halts'], right: 1, why: 'There is room for one note only. You are about to watch it happen.' },
+      after: `<p>A stack of plates: the last one you put down is the first you pick up. That is exactly the order in which functions finish, so it always works, however deep the calls go.</p><p>You can now do with code what you did with chips: make small things that work, give them names, and build upwards.</p>`,
+      deep: `<p>Real CPUs have instructions, often named CALL and RET, that push and pop the note in one go. You did it by hand with the same steps.</p><p>When functions call each other too deeply, the stack runs out of room. That is a <b>stack overflow</b>, and it gave its name to a well-known website for programmers. A function may even call <em>itself</em>, which is <b>recursion</b>: each call simply gets its own note on the pile.</p>` },
+
+    { id: 'workshop', act: 4, title: 'The workshop', kind: 'workshop', ask: 'What do you want to build that nobody asked you to?' },
   ];
   LEVELS.forEach((l, i) => { l.n = i + 1; });
   G.JOURNEY = { ACTS, LEVELS };

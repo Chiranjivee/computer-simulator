@@ -50,3 +50,28 @@ for (const l of JOURNEY.LEVELS.filter(l => l.kind === 'build')) {
   if (!l.final) { const r = HW.compare(d, d, l.tests || HW.allInputs(d.io)); assert(r.every(x => x.ok), l.id); }
 }
 console.log('ok all chapters');
+// The code chapters, on the gate-level machine.
+globalThis.window = globalThis; globalThis.VIEW = {};
+require('../js/machine.js'); require('../js/lessons.js');
+{ const { L, compile, build, withInputs, trial } = LESSONS, m = new MACHINE.Machine(true);
+  for (const k in L) {
+    for (const l of L[k].lessons) {
+      const c = compile(l); assert.deepStrictEqual(c.errors, [], l.id);
+      const [name, [, lo, hi]] = Object.entries(l.inputs)[0], edges = new Set(), want = new Set(l.edges.map(e => e[0] + '-' + e[1])), out = {};
+      for (let v = lo; v <= hi; v++) {
+        m.load(withInputs(c.bytes, { [name]: v })); let node = null, n = 0;
+        const look = () => { const h = l.asm[c.rowAt[m.reg('pc.pc')]]?.[0]; if (h in l.nodes && h !== node) { if (node !== null) edges.add(node + '-' + h); node = h; } };
+        look(); while (!m.halted && n++ < 400) { do m.tick(); while (m.beat && !m.halted); if (!m.halted) look(); }
+        assert.strictEqual(m.halted, !l.trap, l.id + ' ' + v); out[v] = m.ram.mem[0xDD];
+      }
+      assert.deepStrictEqual([...edges].sort(), [...want].sort(), l.id + ' arrows');
+      const f = { if: v => +(v >= 10), else: v => v >= 10 ? 1 : 2, elseif: v => String(v).length, while: () => 0, for: v => v * (v + 1) / 2, both: v => { let t = 0; for (; v; v--) if (v % 2 === 0) t += v; return t; }, call: () => 14, stack: v => v * 2 + 1 }[l.id];
+      if (f) for (const v in out) assert.strictEqual(out[v], f(+v), l.id + ' ' + v);
+    }
+    for (const ch of L[k].challenges) {
+      const r = build(ch.solution); assert.deepStrictEqual(r.errors, [], ch.id);
+      for (const v of ch.cases) { const t = trial(m, ch, r.bytes, v); assert(t.ok, ch.id + JSON.stringify(t)); }
+      const s = build(ch.start); assert.deepStrictEqual(s.errors, [], ch.id); assert(!ch.cases.every(v => trial(m, ch, s.bytes, v).ok), ch.id + ' starts unsolved');
+    }
+  }
+  console.log('ok code lessons and challenges'); }

@@ -95,7 +95,7 @@
     };
     const work = $('.work'), win = () => { const first = finish(l); celebrate(l, null, !first && !$('.won').hidden); };
     if (done.has(l.id)) celebrate(l, null, true);
-    if (l.kind === 'widget') { G.WIDGETS[l.widget](work, win); return () => {}; }
+    if (l.kind === 'widget') { const stop = G.WIDGETS[l.widget](work, win); return stop || (() => {}); }
     return (l.kind === 'explore' ? explore : build)(l, work, win);
   }
 
