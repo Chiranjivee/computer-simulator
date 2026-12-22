@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch to computer</title>
+<meta name="claude:search" content="An interactive journey that builds a working computer from a single switch. Learners wire gates, adders, memory and a CPU on a teal workbench of toy-like chips with faces, then program the finished machine with its own small screen. Similar to Nand2Tetris or a logic gate puzzle game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="#home"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 2h16a12 12 0 0 1 0 24H4z"/><circle cx="35" cy="14" r="4"/><circle cx="12" cy="12" r="2.5" class="e"/><circle cx="21" cy="12" r="2.5" class="e"/></svg>Switch to computer</a>
+<span class="prog" id="prog-top"></span><button class="btn quiet" id="snd" aria-pressed="true">Sound on</button></header>
+<main id="app"></main>
+<dialog id="xray"><div class="dh"><h2></h2><button class="btn quiet" data-close>Close</button></div><p class="lead"></p><div class="mat"></div><p class="say" role="status"></p></dialog>
+<script src="js/sim.js"></script><script src="js/chips.js"></script><script src="js/asm.js"></script><script src="js/view.js"></script>
+<script src="js/levels.js"></script><script src="js/widgets.js"></script><script src="js/machine.js"></script><script src="js/app.js"></script>
+</body>
+</html>
