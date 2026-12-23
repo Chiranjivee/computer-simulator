@@ -359,6 +359,12 @@ loop: ld [total]
       st [number]
       hlt
 ` },
+    { id: 'tiny', name: 'From your language', hz: 6000, src: `; Programs you send from "A language of your own" arrive here.
+
+      ld 1
+      st [number]
+      hlt
+` },
     { id: 'blank', name: 'Your own program', hz: 300, src: `; Write anything you like here.
 ; number, screen, key and random are built-in names.
 

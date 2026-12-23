@@ -272,6 +272,19 @@
       after: `<p>A stack of plates: the last one you put down is the first you pick up. That is exactly the order in which functions finish, so it always works, however deep the calls go.</p><p>You can now do with code what you did with chips: make small things that work, give them names, and build upwards.</p>`,
       deep: `<p>Real CPUs have instructions, often named CALL and RET, that push and pop the note in one go. You did it by hand with the same steps.</p><p>When functions call each other too deeply, the stack runs out of room. That is a <b>stack overflow</b>, and it gave its name to a well-known website for programmers. A function may even call <em>itself</em>, which is <b>recursion</b>: each call simply gets its own note on the pile.</p>` },
 
+    { id: 'language', act: 4, title: 'A language of your own', kind: 'widget', widget: 'tiny',
+      ask: 'How does a machine that only knows numbers understand words?',
+      story: `<p>You can write programs now, but you have to think like the CPU: load, add, store, jump. You would rather write what you <b>mean</b>.</p>
+        <pre>if score > 10 {\n  show 1\n}</pre>
+        <p>The machine cannot read that, so something must translate it. That something is a <b>compiler</b>, and it is only a program. It takes text in and gives instructions out.</p>
+        <p>There is a small language here called <b>Tiny</b>. Its compiler works in three steps, and none of them is clever:</p>
+        <ol class="method"><li>Cut the text into <b>words</b>.</li><li>Arrange the words into a <b>tree</b> that shows what belongs to what.</li><li>Walk the tree and write <b>instructions</b>.</li></ol>
+        <p>First you do the job yourself. Then you open up the real one.</p>`,
+      goal: 'Be the compiler for three rounds. Then look at all four steps of the real one, and write three programs in Tiny.',
+      guess: { q: 'Someone had to write the first compiler. What was it written in?', opts: ['Its own language', 'The machine\'s instructions, or something close to them', 'English'], right: 1, why: 'There was nothing higher to write it in. After that, each new language could be built with the one before. You know this pattern: it is how you got from NAND to a CPU.' },
+      after: `<p>Follow one line all the way down. <code>score = score + 5</code> became words, then a branch of a tree, then three instructions, then six bytes in memory, then gates, then switches. <b>There is no step you have not seen.</b></p><p>And notice what you gained. The CPU did not change at all, yet it became easier to talk to. That is what software is for.</p>`,
+      deep: `<p>In 1952 Grace Hopper finished one of the first programs of this kind, and later recalled that many people did not believe a computer could write programs. FORTRAN followed in 1957, and its compiler was good enough to compete with careful humans.</p><p>The "Tidy up" box is a real technique called <b>peephole optimisation</b>: look at a few instructions at a time and remove what does nothing. Large compilers have hundreds of such tricks.</p><p>Tiny does not allow a function to call itself, because it keeps one return note per function. You already know the cure: a stack.</p>` },
+
     { id: 'workshop', act: 4, title: 'The workshop', kind: 'workshop', ask: 'What do you want to build that nobody asked you to?' },
   ];
   LEVELS.forEach((l, i) => { l.n = i + 1; });
